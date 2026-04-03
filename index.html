@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cambridge A Level Computer Science 9618 — Study Guide</title>
+<title>Computer Science Complete Study Guide — Cambridge 9618 &amp; IB DP</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -96,6 +96,8 @@ body {
 .badge-red { background: rgba(192,57,43,0.2); color: var(--accent2); border: 1px solid rgba(192,57,43,0.3); }
 .badge-gold { background: rgba(212,160,23,0.15); color: var(--gold2); border: 1px solid rgba(212,160,23,0.25); }
 .badge-cyan { background: rgba(0,200,212,0.1); color: var(--cyan); border: 1px solid rgba(0,200,212,0.2); }
+.badge-hub { background: rgba(142,68,173,0.18); color: #bb8fce; border: 1px solid rgba(142,68,173,0.35); text-decoration: none; transition: all 0.2s; cursor: pointer; }
+.badge-hub:hover { background: rgba(142,68,173,0.35); color: #d7bde2; }
 
 /* LAYOUT */
 .layout { display: flex; max-width: 1300px; margin: 0 auto; min-height: calc(100vh - 200px); }
@@ -465,6 +467,28 @@ ul.notes li::before { content: '▸'; position: absolute; left: 0; color: var(--
 }
 .chip-as { background: rgba(39,174,96,0.15); color: #2ecc71; border: 1px solid rgba(39,174,96,0.2); }
 .chip-a { background: rgba(142,68,173,0.15); color: #bb8fce; border: 1px solid rgba(142,68,173,0.2); }
+.chip-ib { background: rgba(0,168,212,0.15); color: #5dade2; border: 1px solid rgba(0,168,212,0.25); }
+.chip-hl { background: rgba(230,126,34,0.15); color: #f39c12; border: 1px solid rgba(230,126,34,0.25); }
+.chip-sl { background: rgba(39,174,96,0.12); color: #82e0aa; border: 1px solid rgba(39,174,96,0.2); }
+
+/* IB-specific accent */
+.ib-box {
+  background: linear-gradient(135deg, rgba(0,168,212,0.07), rgba(0,168,212,0.03));
+  border: 1px solid rgba(0,168,212,0.2);
+  border-left: 3px solid #5dade2;
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.ib-box-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #5dade2;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.ib-box p { font-size: 14px; color: var(--text2); margin: 0; }
 
 .section-jump { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; font-family: var(--mono); font-size: 11px; color: var(--text3); cursor: pointer; transition: all 0.15s; background: none; margin: 4px; }
 .section-jump:hover { border-color: var(--accent); color: var(--accent2); }
@@ -474,14 +498,15 @@ ul.notes li::before { content: '▸'; position: absolute; left: 0; color: var(--
 
 <div class="hero">
   <div class="hero-inner">
-    <div class="hero-tag">Cambridge International Education</div>
-    <h1>Computer Science<br><span>9618 Study Guide</span></h1>
-    <div class="hero-sub">AS &amp; A Level  · All Topics Covered</div>
+    <div class="hero-tag">Cambridge International Education &amp; IB Diploma Programme</div>
+    <h1>Computer Science<br><span>Complete Study Guide</span></h1>
+    <div class="hero-sub">Cambridge 9618 AS &amp; A Level · IB DP Computer Science · All Topics Covered</div>
     <div class="hero-badges">
-      <span class="badge badge-red">12 AS Level Topics</span>
-      <span class="badge badge-gold">8 A Level Topics</span>
+      <span class="badge badge-red">Cambridge 9618</span>
+      <span class="badge badge-gold">IB DP CS</span>
       <span class="badge badge-cyan">Interactive Diagrams</span>
       <span class="badge badge-cyan">Quick Quizzes</span>
+      <a href="https://www.ozzieacademichub.com" target="_blank" class="badge badge-hub">🌐 OzzieAcademicHub</a>
     </div>
   </div>
 </div>
@@ -533,6 +558,28 @@ ul.notes li::before { content: '▸'; position: absolute; left: 0; color: var(--
     <button class="nav-item" onclick="showSection('assembly')"><span class="nav-num">⌘</span> Assembly Reference</button>
     <button class="nav-item" onclick="showSection('quiz')"><span class="nav-num">✦</span> Quick Quiz</button>
   </div>
+
+  <div class="sidebar-section" id="nav-ib">
+    <div class="sidebar-label">IB DP Computer Science</div>
+    <button class="nav-item" onclick="showSection('ib-overview')"><span class="nav-num">IB0</span> IB DP Overview</button>
+    <button class="nav-item" onclick="showSection('ib-t1')"><span class="nav-num">IB1</span> System Fundamentals</button>
+    <button class="nav-item" onclick="showSection('ib-t2')"><span class="nav-num">IB2</span> Computer Organisation</button>
+    <button class="nav-item" onclick="showSection('ib-t3')"><span class="nav-num">IB3</span> Networks</button>
+    <button class="nav-item" onclick="showSection('ib-t4')"><span class="nav-num">IB4</span> Computational Thinking</button>
+    <button class="nav-item" onclick="showSection('ib-t5')"><span class="nav-num">IB5</span> Abstract Data Structures</button>
+    <button class="nav-item" onclick="showSection('ib-t6')"><span class="nav-num">IB6</span> Resource Management</button>
+    <button class="nav-item" onclick="showSection('ib-t7')"><span class="nav-num">IB7</span> Control &amp; Systems</button>
+    <button class="nav-item" onclick="showSection('ib-hl')"><span class="nav-num">HL</span> HL Extension Topics</button>
+    <button class="nav-item" onclick="showSection('ib-ia')"><span class="nav-num">IA</span> Internal Assessment</button>
+    <button class="nav-item" onclick="showSection('ib-quiz')"><span class="nav-num">✦</span> IB Quiz</button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">Resources</div>
+    <a href="https://www.ozzieacademichub.com" target="_blank" class="nav-item" style="text-decoration:none;">
+      <span class="nav-num">🌐</span> OzzieAcademicHub
+    </a>
+  </div>
 </nav>
 
 <!-- MAIN -->
@@ -543,7 +590,7 @@ ul.notes li::before { content: '▸'; position: absolute; left: 0; color: var(--
   <div class="section-header">
     <div class="section-num">COURSE OVERVIEW</div>
     <h2 class="section-title">Cambridge 9618<br>Computer Science</h2>
-    <p class="section-desc">A complete interactive guide covering all AS and A Level topics for exams.</p>
+    <p class="section-desc">A complete interactive guide covering all AS and A Level topics for exams in 2027, 2028 and 2029.</p>
   </div>
 
   <div class="topic">
@@ -2289,6 +2336,1213 @@ Count:  0             <span class="cm">; data declaration</span></div>
   </div>
 </div>
 
+
+<!-- =================== IB DP OVERVIEW =================== -->
+<div class="section" id="section-ib-overview">
+  <div class="section-header">
+    <div class="section-num">IB DIPLOMA PROGRAMME <span class="chip chip-ib">IB DP</span></div>
+    <h2 class="section-title">IB DP Computer Science<br><span style="font-size:0.6em;color:var(--text2)">Complete Syllabus Guide</span></h2>
+    <p class="section-desc">A comprehensive guide to the IB Diploma Programme Computer Science course, covering all SL and HL topics, the Internal Assessment, and exam strategy.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">Assessment Structure</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Component</th><th>Title</th><th>Duration</th><th>Marks</th><th>Weight SL</th><th>Weight HL</th></tr></thead>
+        <tbody>
+          <tr><td><code>Paper 1</code></td><td>Short-answer &amp; Structured</td><td>1h 30m (SL) / 2h 10m (HL)</td><td>90 (SL) / 100 (HL)</td><td>40%</td><td>40%</td></tr>
+          <tr><td><code>Paper 2</code></td><td>Case Study Based</td><td>1h (SL) / 1h (HL)</td><td>65</td><td>20%</td><td>20%</td></tr>
+          <tr><td><code>Paper 3</code></td><td>HL Extension (OOP focus)</td><td>1h</td><td>30</td><td>—</td><td>20%</td></tr>
+          <tr><td><code>IA</code></td><td>Internal Assessment (Product)</td><td>30h guided</td><td>30</td><td>30% (SL) → 20% (HL)</td><td>20%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ib-box">
+      <div class="ib-box-label">Case Study</div>
+      <p>A pre-released Case Study forms the basis of Paper 2. It describes a real-world scenario (e.g. a hospital system, transport network) and you must apply computing concepts to it. Study your annual Case Study thoroughly — annotate it and prepare worked examples before the exam.</p>
+    </div>
+    <div class="keybox">
+      <div class="keybox-label">SL vs HL</div>
+      <p>SL students cover Topics 1–7. HL students additionally cover the HL Extension (Object-Oriented Programming in depth, abstract data structures, recursion, and further theory). HL students sit Paper 3; SL students do not.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">Seven Core Topics</h3>
+    <div class="cards">
+      <div class="card"><div class="card-icon">🖥️</div><div class="card-title">Topic 1 — System Fundamentals</div><div class="card-body">System design, change management, planning and compatibility. The software development life cycle.</div></div>
+      <div class="card"><div class="card-icon">⚙️</div><div class="card-title">Topic 2 — Computer Organisation</div><div class="card-body">CPU architecture, primary/secondary memory, logic gates and Boolean algebra, operating systems.</div></div>
+      <div class="card"><div class="card-icon">🌐</div><div class="card-title">Topic 3 — Networks</div><div class="card-body">Network types, protocols (TCP/IP, HTTP), the internet, web technologies, and VPNs.</div></div>
+      <div class="card"><div class="card-icon">🧠</div><div class="card-title">Topic 4 — Computational Thinking</div><div class="card-body">Thinking abstractly, thinking ahead, thinking procedurally, thinking logically, thinking concurrently.</div></div>
+      <div class="card"><div class="card-icon">📚</div><div class="card-title">Topic 5 — Abstract Data Structures</div><div class="card-body">Arrays, linked lists, stacks, queues, trees, and binary search trees. HL adds recursion and complexity.</div></div>
+      <div class="card"><div class="card-icon">🔧</div><div class="card-title">Topic 6 — Resource Management</div><div class="card-body">System resources, role of the OS in resource management: scheduling, memory management, and I/O.</div></div>
+      <div class="card"><div class="card-icon">🤖</div><div class="card-title">Topic 7 — Control</div><div class="card-body">Sensors, control systems, autonomous agents and the social/ethical implications of embedded systems.</div></div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">Assessment Objectives</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Objective</th><th>Description</th><th>Command Terms (examples)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>AO1</strong></td><td>Knowledge &amp; Comprehension</td><td>Define, State, Identify, Outline, Draw</td></tr>
+          <tr><td><strong>AO2</strong></td><td>Application &amp; Analysis</td><td>Describe, Explain, Construct, Apply, Trace</td></tr>
+          <tr><td><strong>AO3</strong></td><td>Synthesis &amp; Evaluation</td><td>Discuss, Evaluate, Compare, Justify, Suggest</td></tr>
+          <tr><td><strong>AO4</strong></td><td>Production of solutions</td><td>Construct, Write (pseudocode), Produce, Design</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="goldbox">
+      <div class="goldbox-label">Command Terms Matter</div>
+      <p>The IB uses precise command terms. "State" requires a one-word/one-sentence answer; "Discuss" requires balanced argument with examples; "Evaluate" needs a judgement. Never confuse them — misreading costs marks.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">Quick Navigation — IB Topics</h3>
+    <div>
+      <button class="section-jump" onclick="showSection('ib-t1')">IB1 · System Fundamentals</button>
+      <button class="section-jump" onclick="showSection('ib-t2')">IB2 · Computer Organisation</button>
+      <button class="section-jump" onclick="showSection('ib-t3')">IB3 · Networks</button>
+      <button class="section-jump" onclick="showSection('ib-t4')">IB4 · Computational Thinking</button>
+      <button class="section-jump" onclick="showSection('ib-t5')">IB5 · Abstract Data Structures</button>
+      <button class="section-jump" onclick="showSection('ib-t6')">IB6 · Resource Management</button>
+      <button class="section-jump" onclick="showSection('ib-t7')">IB7 · Control</button>
+      <button class="section-jump" onclick="showSection('ib-hl')">HL Extension</button>
+      <button class="section-jump" onclick="showSection('ib-ia')">Internal Assessment</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================== IB TOPIC 1 =================== -->
+<div class="section" id="section-ib-t1">
+  <div class="section-header">
+    <div class="section-num">IB TOPIC 1 <span class="chip chip-ib">SL + HL</span></div>
+    <h2 class="section-title">System Fundamentals</h2>
+    <p class="section-desc">System design, the software development life cycle, change management and planning.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">1.1 Systems in Organisations</h3>
+    <p class="prose">A <strong>system</strong> is a set of interacting components working toward a common purpose. When an organisation introduces a new system, careful planning is critical to manage change effectively.</p>
+
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">Planning and System Installation <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">
+          <ul class="notes">
+            <li><strong>Direct changeover (Big Bang):</strong> Old system replaced immediately by new. Fast but risky — no fallback.</li>
+            <li><strong>Parallel running:</strong> Both systems run simultaneously for a period. Safe, but expensive (double staffing/hardware).</li>
+            <li><strong>Pilot running:</strong> New system deployed in one branch/department first. Limits risk; identifies problems before full rollout.</li>
+            <li><strong>Phased conversion:</strong> System introduced in stages by module or department. Gradual, manageable but slow.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">Compatibility Issues <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">
+          <p>When upgrading, consider: <strong>hardware compatibility</strong> (will legacy devices work?), <strong>software compatibility</strong> (can old file formats be read?), <strong>data migration</strong> (can existing data be converted?), and <strong>staff retraining</strong> (are procedures and interfaces different?).</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">User Documentation &amp; Training <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">
+          <ul class="notes">
+            <li><strong>User documentation:</strong> End-user manuals, help files, online FAQs, quick-reference cards.</li>
+            <li><strong>Technical documentation:</strong> System diagrams, data dictionaries, API references — for maintenance staff.</li>
+            <li><strong>Training methods:</strong> Self-paced online modules, instructor-led workshops, on-the-job coaching, video tutorials.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">1.2 System Design &amp; Analysis</h3>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" style="max-width:700px;width:100%">
+        <defs>
+          <marker id="arr1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#5dade2"/>
+          </marker>
+        </defs>
+        <!-- SDLC boxes -->
+        <rect x="10" y="70" width="100" height="60" rx="6" fill="#1a1f2c" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="60" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5dade2">PLANNING</text>
+        <text x="60" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">Feasibility</text>
+
+        <rect x="135" y="70" width="100" height="60" rx="6" fill="#1a1f2c" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="185" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5dade2">ANALYSIS</text>
+        <text x="185" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">Requirements</text>
+
+        <rect x="260" y="70" width="100" height="60" rx="6" fill="#1a1f2c" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="310" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5dade2">DESIGN</text>
+        <text x="310" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">Architecture</text>
+
+        <rect x="385" y="70" width="100" height="60" rx="6" fill="#1a1f2c" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="435" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5dade2">DEVELOP</text>
+        <text x="435" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">Coding</text>
+
+        <rect x="510" y="70" width="100" height="60" rx="6" fill="#1a1f2c" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="560" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5dade2">TESTING</text>
+        <text x="560" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">Validation</text>
+
+        <rect x="635" y="70" width="75" height="60" rx="6" fill="#1a1f2c" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="672" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5dade2">MAINT.</text>
+        <text x="672" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">Updates</text>
+
+        <!-- Arrows -->
+        <line x1="110" y1="100" x2="132" y2="100" stroke="#5dade2" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <line x1="235" y1="100" x2="257" y2="100" stroke="#5dade2" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <line x1="360" y1="100" x2="382" y2="100" stroke="#5dade2" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <line x1="485" y1="100" x2="507" y2="100" stroke="#5dade2" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <line x1="610" y1="100" x2="632" y2="100" stroke="#5dade2" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <!-- Feedback arrow -->
+        <path d="M 672 130 Q 672 165 360 165 Q 48 165 60 132" fill="none" stroke="rgba(93,173,226,0.4)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr1)"/>
+        <text x="360" y="180" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(93,173,226,0.5)">iterative feedback</text>
+      </svg>
+      <div class="diagram-caption">Software Development Life Cycle (SDLC) — Waterfall model with iterative feedback</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Information Gathering Method</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+        <tbody>
+          <tr><td>Interviews</td><td>Rich detail, follow-up questions possible</td><td>Time-consuming, interviewer bias</td></tr>
+          <tr><td>Questionnaires</td><td>Cheap, reaches many users quickly</td><td>No follow-up, low response rates</td></tr>
+          <tr><td>Observation</td><td>Sees real workflow, not what users claim they do</td><td>Observer effect, time-intensive</td></tr>
+          <tr><td>Document Analysis</td><td>Shows existing data flows and formats</td><td>Documents may be outdated</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">1.3 Human Interaction with Systems</h3>
+    <div class="two-col">
+      <div>
+        <div class="keybox">
+          <div class="keybox-label">Usability</div>
+          <p>A usable interface is: <strong>effective</strong> (users achieve goals), <strong>efficient</strong> (minimal steps needed), <strong>satisfying</strong> (pleasant experience), <strong>learnable</strong> (easy to pick up), and <strong>memorable</strong> (users retain how to use it).</p>
+        </div>
+      </div>
+      <div>
+        <div class="ib-box">
+          <div class="ib-box-label">Accessibility</div>
+          <p>Systems must consider users with disabilities: visual (screen readers, high contrast), auditory (captions), motor (keyboard navigation, larger targets), and cognitive (clear language, consistent layout).</p>
+        </div>
+      </div>
+    </div>
+    <div class="deflist">
+      <div class="def-item"><div class="def-term">GUI</div><div class="def-desc">Graphical User Interface — uses windows, icons, menus, pointer. Intuitive, accessible to non-experts.</div></div>
+      <div class="def-item"><div class="def-term">CLI</div><div class="def-desc">Command Line Interface — text commands. Faster for experts, scriptable, low resources.</div></div>
+      <div class="def-item"><div class="def-term">NLI</div><div class="def-desc">Natural Language Interface — processes natural language. Used in voice assistants and chatbots.</div></div>
+      <div class="def-item"><div class="def-term">Touch/Gesture</div><div class="def-desc">Direct manipulation via touch screen or motion sensors. Intuitive for mobile devices.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== IB TOPIC 2 =================== -->
+<div class="section" id="section-ib-t2">
+  <div class="section-header">
+    <div class="section-num">IB TOPIC 2 <span class="chip chip-ib">SL + HL</span></div>
+    <h2 class="section-title">Computer Organisation</h2>
+    <p class="section-desc">CPU architecture, memory hierarchy, logic gates, Boolean algebra, and operating systems.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">2.1 Computer Architecture</h3>
+    <p class="prose">The <strong>Von Neumann architecture</strong> underpins most modern computers. Instructions and data share the same memory, fetched sequentially by the CPU.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" style="max-width:680px;width:100%">
+        <defs>
+          <marker id="ib-arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#c0392b"/>
+          </marker>
+          <marker id="ib-arr2" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto">
+            <polygon points="8 0, 0 3, 8 6" fill="#c0392b"/>
+          </marker>
+        </defs>
+        <!-- CPU box -->
+        <rect x="30" y="30" width="300" height="200" rx="8" fill="#13161e" stroke="#252b3b" stroke-width="1.5"/>
+        <text x="180" y="22" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#9ba3b8">CPU</text>
+
+        <!-- ALU -->
+        <rect x="50" y="50" width="110" height="60" rx="5" fill="#1a1f2c" stroke="#c0392b" stroke-width="1.5"/>
+        <text x="105" y="76" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#e74c3c">ALU</text>
+        <text x="105" y="92" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Arithmetic &amp; Logic</text>
+
+        <!-- CU -->
+        <rect x="180" y="50" width="130" height="60" rx="5" fill="#1a1f2c" stroke="#c0392b" stroke-width="1.5"/>
+        <text x="245" y="76" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#e74c3c">Control Unit</text>
+        <text x="245" y="92" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Decode &amp; Sequence</text>
+
+        <!-- Registers -->
+        <rect x="50" y="130" width="260" height="80" rx="5" fill="#1a1f2c" stroke="#252b3b" stroke-width="1"/>
+        <text x="180" y="148" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9ba3b8">Registers</text>
+        <text x="80" y="168" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">PC</text>
+        <text x="130" y="168" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">MAR</text>
+        <text x="180" y="168" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">MDR</text>
+        <text x="230" y="168" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">CIR</text>
+        <text x="280" y="168" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">ACC</text>
+        <text x="80" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#3d4455">Counter</text>
+        <text x="130" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#3d4455">Addr Reg</text>
+        <text x="180" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#3d4455">Data Reg</text>
+        <text x="230" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#3d4455">Instr Reg</text>
+        <text x="280" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#3d4455">Accumul.</text>
+
+        <!-- Memory -->
+        <rect x="450" y="60" width="200" height="140" rx="8" fill="#13161e" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="550" y="52" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#9ba3b8">Main Memory (RAM)</text>
+        <text x="550" y="95" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Address 0000</text>
+        <text x="550" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Address 0001</text>
+        <text x="550" y="125" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Address 0002</text>
+        <text x="550" y="140" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#3d4455">...</text>
+        <text x="550" y="155" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Address FFFF</text>
+        <line x1="470" y1="82" x2="630" y2="82" stroke="#252b3b" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="470" y1="97" x2="630" y2="97" stroke="#252b3b" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="470" y1="112" x2="630" y2="112" stroke="#252b3b" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="470" y1="127" x2="630" y2="127" stroke="#252b3b" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="470" y1="142" x2="630" y2="142" stroke="#252b3b" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="470" y1="157" x2="630" y2="157" stroke="#252b3b" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- Buses -->
+        <line x1="330" y1="100" x2="448" y2="100" stroke="#c0392b" stroke-width="2" marker-end="url(#ib-arr)"/>
+        <text x="388" y="92" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#c0392b">Address Bus →</text>
+        <line x1="448" y1="140" x2="330" y2="140" stroke="#d4a017" stroke-width="2" marker-end="url(#ib-arr2)"/>
+        <text x="388" y="158" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#d4a017">← Data Bus</text>
+        <line x1="330" y1="170" x2="448" y2="170" stroke="#00c8d4" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ib-arr)"/>
+        <text x="388" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#00c8d4">Control Bus</text>
+
+        <!-- I/O -->
+        <rect x="450" y="215" width="200" height="35" rx="5" fill="#13161e" stroke="#252b3b" stroke-width="1"/>
+        <text x="550" y="237" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9ba3b8">Input / Output Devices</text>
+        <line x1="550" y1="200" x2="550" y2="214" stroke="#252b3b" stroke-width="1.5" marker-end="url(#ib-arr)"/>
+      </svg>
+      <div class="diagram-caption">Von Neumann CPU Architecture — CPU, buses, and main memory</div>
+    </div>
+
+    <div class="deflist">
+      <div class="def-item"><div class="def-term">PC (Program Counter)</div><div class="def-desc">Holds address of next instruction to fetch. Auto-increments after each fetch.</div></div>
+      <div class="def-item"><div class="def-term">MAR (Memory Address Register)</div><div class="def-desc">Holds the address in memory that the CPU wants to read from or write to.</div></div>
+      <div class="def-item"><div class="def-term">MDR (Memory Data Register)</div><div class="def-desc">Holds data fetched from memory, or data to be written to memory.</div></div>
+      <div class="def-item"><div class="def-term">CIR (Current Instruction Register)</div><div class="def-desc">Holds the instruction currently being decoded and executed.</div></div>
+      <div class="def-item"><div class="def-term">ALU</div><div class="def-desc">Arithmetic Logic Unit — performs all arithmetic (add, sub) and logical (AND, OR, NOT) operations.</div></div>
+    </div>
+
+    <div class="keybox">
+      <div class="keybox-label">Fetch-Decode-Execute Cycle</div>
+      <p><strong>Fetch:</strong> PC → MAR; memory[MAR] → MDR; MDR → CIR; PC++<br>
+      <strong>Decode:</strong> CU decodes opcode in CIR, identifies operands<br>
+      <strong>Execute:</strong> ALU performs operation or data is moved as required</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">2.2 Memory Hierarchy</h3>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;width:100%">
+        <!-- Triangle layers -->
+        <polygon points="250,20 110,90 390,90" fill="rgba(192,57,43,0.25)" stroke="#c0392b" stroke-width="1.5"/>
+        <text x="250" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e74c3c">Registers</text>
+        <text x="250" y="78" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">Fastest · Smallest · Most expensive</text>
+
+        <polygon points="110,92 70,155 430,155" fill="rgba(212,160,23,0.15)" stroke="#d4a017" stroke-width="1.5"/>
+        <text x="250" y="125" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#f0c040">Cache (L1, L2, L3)</text>
+        <text x="250" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">Very fast · Very small · Expensive</text>
+
+        <polygon points="70,157 30,215 470,215" fill="rgba(0,200,212,0.1)" stroke="#00c8d4" stroke-width="1.5"/>
+        <text x="250" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#00c8d4">RAM (Primary Memory)</text>
+        <text x="250" y="202" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">Fast · Volatile · Moderate cost</text>
+
+        <rect x="30" y="217" width="440" height="35" rx="4" fill="rgba(39,174,96,0.1)" stroke="#27ae60" stroke-width="1.5"/>
+        <text x="250" y="232" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#2ecc71">Secondary Storage (HDD / SSD / Optical)</text>
+        <text x="250" y="246" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">Slow · Non-volatile · Cheap · Large</text>
+      </svg>
+      <div class="diagram-caption">Memory Hierarchy — faster and more expensive toward the top</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Speed</th><th>Volatile?</th><th>Location</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Registers</td><td>~1 cycle</td><td>Yes</td><td>Inside CPU</td><td>Immediate operands</td></tr>
+          <tr><td>Cache (L1)</td><td>2–4 cycles</td><td>Yes</td><td>On CPU chip</td><td>Frequently used data</td></tr>
+          <tr><td>Cache (L2/L3)</td><td>10–40 cycles</td><td>Yes</td><td>On/near CPU</td><td>Recently used data</td></tr>
+          <tr><td>RAM</td><td>~100 cycles</td><td>Yes</td><td>Motherboard DIMM</td><td>Running programs</td></tr>
+          <tr><td>SSD</td><td>Milliseconds</td><td>No</td><td>Storage device</td><td>Persistent storage</td></tr>
+          <tr><td>HDD</td><td>Milliseconds</td><td>No</td><td>Storage device</td><td>Bulk storage</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">2.3 Logic Gates &amp; Boolean Algebra</h3>
+    <p class="prose">Logic gates are the fundamental building blocks of all digital circuits. They implement Boolean functions on binary inputs.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" style="max-width:700px;width:100%">
+        <!-- AND Gate -->
+        <text x="60" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e74c3c">AND</text>
+        <line x1="20" y1="55" x2="45" y2="55" stroke="#5a6275" stroke-width="1.5"/>
+        <line x1="20" y1="75" x2="45" y2="75" stroke="#5a6275" stroke-width="1.5"/>
+        <path d="M45 45 L45 85 Q85 85 85 65 Q85 45 45 45Z" fill="#1a1f2c" stroke="#c0392b" stroke-width="1.5"/>
+        <line x1="85" y1="65" x2="110" y2="65" stroke="#5a6275" stroke-width="1.5"/>
+        <text x="60" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">A·B</text>
+
+        <!-- OR Gate -->
+        <text x="185" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e74c3c">OR</text>
+        <line x1="145" y1="55" x2="170" y2="55" stroke="#5a6275" stroke-width="1.5"/>
+        <line x1="145" y1="75" x2="170" y2="75" stroke="#5a6275" stroke-width="1.5"/>
+        <path d="M168 45 Q155 65 168 85 Q185 85 205 65 Q185 45 168 45Z" fill="#1a1f2c" stroke="#c0392b" stroke-width="1.5"/>
+        <line x1="205" y1="65" x2="235" y2="65" stroke="#5a6275" stroke-width="1.5"/>
+        <text x="185" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">A+B</text>
+
+        <!-- NOT Gate -->
+        <text x="310" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e74c3c">NOT</text>
+        <line x1="265" y1="65" x2="285" y2="65" stroke="#5a6275" stroke-width="1.5"/>
+        <polygon points="285,50 285,80 320,65" fill="#1a1f2c" stroke="#c0392b" stroke-width="1.5"/>
+        <circle cx="325" cy="65" r="5" fill="#1a1f2c" stroke="#c0392b" stroke-width="1.5"/>
+        <line x1="330" y1="65" x2="355" y2="65" stroke="#5a6275" stroke-width="1.5"/>
+        <text x="310" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">Ā</text>
+
+        <!-- NAND Gate -->
+        <text x="435" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e74c3c">NAND</text>
+        <line x1="390" y1="55" x2="415" y2="55" stroke="#5a6275" stroke-width="1.5"/>
+        <line x1="390" y1="75" x2="415" y2="75" stroke="#5a6275" stroke-width="1.5"/>
+        <path d="M415 45 L415 85 Q455 85 455 65 Q455 45 415 45Z" fill="#1a1f2c" stroke="#c0392b" stroke-width="1.5"/>
+        <circle cx="460" cy="65" r="5" fill="#1a1f2c" stroke="#c0392b" stroke-width="1.5"/>
+        <line x1="465" y1="65" x2="490" y2="65" stroke="#5a6275" stroke-width="1.5"/>
+        <text x="435" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">NOT(A·B)</text>
+
+        <!-- XOR Gate -->
+        <text x="600" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e74c3c">XOR</text>
+        <line x1="545" y1="55" x2="570" y2="55" stroke="#5a6275" stroke-width="1.5"/>
+        <line x1="545" y1="75" x2="570" y2="75" stroke="#5a6275" stroke-width="1.5"/>
+        <path d="M563 45 Q550 65 563 85 Q580 85 600 65 Q580 45 563 45Z" fill="#1a1f2c" stroke="#c0392b" stroke-width="1.5"/>
+        <path d="M557 45 Q544 65 557 85" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+        <line x1="600" y1="65" x2="630" y2="65" stroke="#5a6275" stroke-width="1.5"/>
+        <text x="600" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">A⊕B</text>
+
+        <!-- Truth table section -->
+        <text x="350" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5a6275">Truth Table Summary</text>
+        <text x="100" y="170" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">A B | AND OR XOR NAND NOR</text>
+        <text x="100" y="186" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">0 0 |  0   0   0    1    1</text>
+        <text x="100" y="200" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">0 1 |  0   1   1    1    0</text>
+        <text x="100" y="214" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">1 0 |  0   1   1    1    0</text>
+        <text x="100" y="228" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">1 1 |  1   1   0    0    0</text>
+      </svg>
+      <div class="diagram-caption">Logic Gate symbols and truth table — AND, OR, NOT, NAND, XOR</div>
+    </div>
+
+    <div class="keybox">
+      <div class="keybox-label">Boolean Laws to Know</div>
+      <p>
+        <strong>Identity:</strong> A + 0 = A &nbsp;|&nbsp; A · 1 = A<br>
+        <strong>Annihilation:</strong> A + 1 = 1 &nbsp;|&nbsp; A · 0 = 0<br>
+        <strong>Idempotent:</strong> A + A = A &nbsp;|&nbsp; A · A = A<br>
+        <strong>Complement:</strong> A + Ā = 1 &nbsp;|&nbsp; A · Ā = 0<br>
+        <strong>De Morgan's:</strong> NOT(A·B) = Ā + B̄ &nbsp;|&nbsp; NOT(A+B) = Ā · B̄
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- =================== IB TOPIC 3 =================== -->
+<div class="section" id="section-ib-t3">
+  <div class="section-header">
+    <div class="section-num">IB TOPIC 3 <span class="chip chip-ib">SL + HL</span></div>
+    <h2 class="section-title">Networks</h2>
+    <p class="section-desc">Network types, protocols, the internet, web technologies, and wireless communications.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">3.1 Network Fundamentals</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Scope</th><th>Example</th><th>Speed</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PAN</strong></td><td>Personal Area (&lt;10m)</td><td>Bluetooth headphones</td><td>~3 Mbps</td></tr>
+          <tr><td><strong>LAN</strong></td><td>Local (building)</td><td>Office Ethernet network</td><td>100 Mbps–10 Gbps</td></tr>
+          <tr><td><strong>WLAN</strong></td><td>Local wireless</td><td>Wi-Fi campus</td><td>54 Mbps–9.6 Gbps</td></tr>
+          <tr><td><strong>MAN</strong></td><td>City-wide</td><td>City CCTV network</td><td>10–100 Mbps</td></tr>
+          <tr><td><strong>WAN</strong></td><td>Countrywide/global</td><td>The Internet, MPLS</td><td>Variable</td></tr>
+          <tr><td><strong>VPN</strong></td><td>Virtual private tunnel</td><td>Remote work access</td><td>Depends on WAN</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" style="max-width:680px;width:100%">
+        <defs>
+          <marker id="net-arr" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0, 6 2.5, 0 5" fill="#5a6275"/>
+          </marker>
+        </defs>
+        <!-- Star topology -->
+        <text x="110" y="22" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e74c3c">Star</text>
+        <rect x="90" y="90" width="40" height="24" rx="4" fill="#1a1f2c" stroke="#c0392b" stroke-width="1.5"/>
+        <text x="110" y="107" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#e74c3c">Switch</text>
+        <circle cx="50" cy="40" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <circle cx="110" cy="40" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <circle cx="170" cy="40" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <circle cx="50" cy="175" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <circle cx="170" cy="175" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <text x="50" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <text x="110" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <text x="170" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <text x="50" y="179" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <text x="170" y="179" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <line x1="50" y1="52" x2="98" y2="91" stroke="#5a6275" stroke-width="1"/>
+        <line x1="110" y1="52" x2="110" y2="90" stroke="#5a6275" stroke-width="1"/>
+        <line x1="170" y1="52" x2="122" y2="91" stroke="#5a6275" stroke-width="1"/>
+        <line x1="50" y1="163" x2="98" y2="114" stroke="#5a6275" stroke-width="1"/>
+        <line x1="170" y1="163" x2="122" y2="114" stroke="#5a6275" stroke-width="1"/>
+
+        <!-- Bus topology -->
+        <text x="370" y="22" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e74c3c">Bus</text>
+        <line x1="250" y1="100" x2="490" y2="100" stroke="#d4a017" stroke-width="3"/>
+        <circle cx="280" cy="100" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <circle cx="340" cy="100" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <circle cx="400" cy="100" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <circle cx="460" cy="100" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <text x="280" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <text x="340" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <text x="400" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <text x="460" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <rect x="245" y="93" width="14" height="14" rx="2" fill="#1a1f2c" stroke="#d4a017" stroke-width="1"/>
+        <rect x="488" y="93" width="14" height="14" rx="2" fill="#1a1f2c" stroke="#d4a017" stroke-width="1"/>
+        <text x="252" y="121" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#d4a017">Term.</text>
+        <text x="495" y="121" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#d4a017">Term.</text>
+
+        <!-- Ring topology -->
+        <text x="593" y="22" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e74c3c">Ring</text>
+        <circle cx="593" cy="110" r="60" fill="none" stroke="#00c8d4" stroke-width="2" stroke-dasharray="5,3"/>
+        <circle cx="593" cy="50" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <circle cx="653" cy="110" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <circle cx="593" cy="170" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <circle cx="533" cy="110" r="12" fill="#13161e" stroke="#5a6275" stroke-width="1"/>
+        <text x="593" y="54" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <text x="653" y="114" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <text x="593" y="174" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+        <text x="533" y="114" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#9ba3b8">PC</text>
+
+        <text x="340" y="180" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Terminators prevent signal reflection on bus</text>
+      </svg>
+      <div class="diagram-caption">Network Topologies: Star (most common LAN), Bus (legacy), Ring</div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">3.2 Protocols &amp; the TCP/IP Stack</h3>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+        <rect x="40" y="20" width="220" height="42" rx="6" fill="rgba(192,57,43,0.2)" stroke="#c0392b" stroke-width="1.5"/>
+        <text x="150" y="37" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e74c3c">Application Layer</text>
+        <text x="150" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">HTTP, FTP, DNS, SMTP, SSH</text>
+
+        <rect x="40" y="70" width="220" height="42" rx="6" fill="rgba(212,160,23,0.15)" stroke="#d4a017" stroke-width="1.5"/>
+        <text x="150" y="87" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#f0c040">Transport Layer</text>
+        <text x="150" y="103" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">TCP (reliable), UDP (fast)</text>
+
+        <rect x="40" y="120" width="220" height="42" rx="6" fill="rgba(0,200,212,0.1)" stroke="#00c8d4" stroke-width="1.5"/>
+        <text x="150" y="137" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#00c8d4">Internet Layer</text>
+        <text x="150" y="153" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">IP, ICMP — routing between networks</text>
+
+        <rect x="40" y="170" width="220" height="22" rx="6" fill="rgba(39,174,96,0.12)" stroke="#27ae60" stroke-width="1.5"/>
+        <text x="150" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#2ecc71">Link / Network Access</text>
+
+        <!-- Data encapsulation -->
+        <text x="330" y="15" font-family="JetBrains Mono,monospace" font-size="10" fill="#5a6275">Encapsulation:</text>
+        <rect x="310" y="22" width="230" height="20" rx="3" fill="rgba(192,57,43,0.15)" stroke="#c0392b" stroke-width="1"/>
+        <text x="425" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#e74c3c">[ Application Data ]</text>
+
+        <rect x="300" y="48" width="240" height="20" rx="3" fill="rgba(212,160,23,0.1)" stroke="#d4a017" stroke-width="1"/>
+        <text x="320" y="62" font-family="JetBrains Mono,monospace" font-size="9" fill="#f0c040">TCP/UDP hdr</text>
+        <text x="420" y="62" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">+ Data</text>
+
+        <rect x="285" y="75" width="255" height="20" rx="3" fill="rgba(0,200,212,0.08)" stroke="#00c8d4" stroke-width="1"/>
+        <text x="300" y="89" font-family="JetBrains Mono,monospace" font-size="9" fill="#00c8d4">IP header</text>
+        <text x="380" y="89" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">+ TCP hdr + Data</text>
+
+        <rect x="270" y="102" width="270" height="20" rx="3" fill="rgba(39,174,96,0.08)" stroke="#27ae60" stroke-width="1"/>
+        <text x="285" y="116" font-family="JetBrains Mono,monospace" font-size="9" fill="#2ecc71">Frame hdr</text>
+        <text x="365" y="116" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">+ IP hdr + TCP + Data + FCS</text>
+
+        <text x="405" y="145" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">↓ Each layer adds its header</text>
+        <text x="405" y="162" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">↑ Each layer strips its header on receipt</text>
+      </svg>
+      <div class="diagram-caption">TCP/IP Stack and data encapsulation</div>
+    </div>
+
+    <div class="deflist">
+      <div class="def-item"><div class="def-term">HTTP/HTTPS</div><div class="def-desc">HyperText Transfer Protocol (Secure). Used by web browsers to request/receive web pages. HTTPS adds TLS encryption.</div></div>
+      <div class="def-item"><div class="def-term">DNS</div><div class="def-desc">Domain Name System. Translates human-readable domain names (e.g. google.com) to IP addresses.</div></div>
+      <div class="def-item"><div class="def-term">TCP</div><div class="def-desc">Transmission Control Protocol. Connection-oriented; guarantees delivery via acknowledgements, retransmissions. Used for email, web, file transfer.</div></div>
+      <div class="def-item"><div class="def-term">UDP</div><div class="def-desc">User Datagram Protocol. Connectionless; faster but no guaranteed delivery. Used for streaming, VoIP, DNS lookups.</div></div>
+      <div class="def-item"><div class="def-term">IP Address</div><div class="def-desc">IPv4: 32-bit dotted decimal (e.g. 192.168.1.1). IPv6: 128-bit hex. Uniquely identifies each device on a network.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== IB TOPIC 4 =================== -->
+<div class="section" id="section-ib-t4">
+  <div class="section-header">
+    <div class="section-num">IB TOPIC 4 <span class="chip chip-ib">SL + HL</span></div>
+    <h2 class="section-title">Computational Thinking, Problem-Solving &amp; Programming</h2>
+    <p class="section-desc">The five strands of computational thinking, algorithm design, pseudocode, and programming constructs.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">4.1 Computational Thinking Strands</h3>
+    <div class="cards">
+      <div class="card"><div class="card-icon">🔍</div><div class="card-title">Thinking Abstractly</div><div class="card-body">Identify and remove unnecessary detail; model only what is needed. Example: a map abstracts a city by showing roads but not every tree.</div></div>
+      <div class="card"><div class="card-icon">📋</div><div class="card-title">Thinking Ahead</div><div class="card-body">Anticipate outputs, pre-condition inputs, plan caching of reusable results. Identify preconditions and define what the system needs before execution.</div></div>
+      <div class="card"><div class="card-icon">⚙️</div><div class="card-title">Thinking Procedurally</div><div class="card-body">Break a complex task into smaller sub-tasks (decomposition). Identify how to sequence steps and which components to reuse.</div></div>
+      <div class="card"><div class="card-icon">🧩</div><div class="card-title">Thinking Logically</div><div class="card-body">Identify conditions and decisions. Design decision logic, evaluate conditions, and reason about what happens in each case.</div></div>
+      <div class="card"><div class="card-icon">⚡</div><div class="card-title">Thinking Concurrently</div><div class="card-body">Identify tasks that can be performed simultaneously. Know which tasks are independent and can be parallelised.</div></div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">4.2 IB Pseudocode Standard</h3>
+    <p class="prose">The IB uses its own pseudocode notation in examinations. You must know this precisely — not Python or any other language syntax.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'ib-ps-vars')">Variables &amp; I/O</button>
+      <button class="tab-btn" onclick="switchTab(this,'ib-ps-sel')">Selection</button>
+      <button class="tab-btn" onclick="switchTab(this,'ib-ps-loop')">Loops</button>
+      <button class="tab-btn" onclick="switchTab(this,'ib-ps-arr')">Arrays</button>
+      <button class="tab-btn" onclick="switchTab(this,'ib-ps-sub')">Subroutines</button>
+    </div>
+
+    <div class="tab-pane active" id="ib-ps-vars">
+      <div class="code"><span class="cm">// Variable assignment</span>
+<span class="kw">X</span> = 10
+<span class="kw">NAME</span> = <span class="st">"Alice"</span>
+
+<span class="cm">// Output</span>
+<span class="kw">output</span> X
+<span class="kw">output</span> <span class="st">"Hello, "</span> + NAME
+
+<span class="cm">// Input</span>
+<span class="kw">input</span> X</div>
+    </div>
+
+    <div class="tab-pane" id="ib-ps-sel">
+      <div class="code"><span class="cm">// IF-ELSE</span>
+<span class="kw">if</span> X > 0 <span class="kw">then</span>
+    <span class="kw">output</span> <span class="st">"positive"</span>
+<span class="kw">else if</span> X = 0 <span class="kw">then</span>
+    <span class="kw">output</span> <span class="st">"zero"</span>
+<span class="kw">else</span>
+    <span class="kw">output</span> <span class="st">"negative"</span>
+<span class="kw">end if</span>
+
+<span class="cm">// Relational operators: =  ≠  &lt;  &gt;  ≤  ≥</span>
+<span class="cm">// Logical operators: AND  OR  NOT</span></div>
+    </div>
+
+    <div class="tab-pane" id="ib-ps-loop">
+      <div class="code"><span class="cm">// LOOP (count-controlled)</span>
+<span class="kw">loop</span> COUNT <span class="kw">times</span>
+    <span class="kw">output</span> <span class="st">"hello"</span>
+<span class="kw">end loop</span>
+
+<span class="cm">// LOOP WHILE (condition-controlled)</span>
+<span class="kw">loop while</span> X > 0
+    X = X - 1
+<span class="kw">end loop</span>
+
+<span class="cm">// LOOP UNTIL (post-condition)</span>
+<span class="kw">loop</span>
+    <span class="kw">input</span> X
+<span class="kw">until</span> X > 0</div>
+    </div>
+
+    <div class="tab-pane" id="ib-ps-arr">
+      <div class="code"><span class="cm">// 1D array (0-indexed in IB)</span>
+SCORES = [0, 0, 0, 0, 0]   <span class="cm">// array of 5 elements</span>
+SCORES[0] = 95
+<span class="kw">output</span> SCORES[2]
+
+<span class="cm">// 2D array</span>
+GRID[2][3] = 7   <span class="cm">// row 2, column 3</span>
+
+<span class="cm">// Iterate over array</span>
+<span class="kw">loop</span> I <span class="kw">from</span> 0 <span class="kw">to</span> 4
+    <span class="kw">output</span> SCORES[I]
+<span class="kw">end loop</span></div>
+    </div>
+
+    <div class="tab-pane" id="ib-ps-sub">
+      <div class="code"><span class="cm">// Procedure (no return value)</span>
+<span class="kw">procedure</span> GREET(NAME)
+    <span class="kw">output</span> <span class="st">"Hello, "</span> + NAME
+<span class="kw">end procedure</span>
+
+<span class="cm">// Function (returns a value)</span>
+<span class="kw">function</span> SQUARE(N)
+    <span class="kw">return</span> N * N
+<span class="kw">end function</span>
+
+<span class="cm">// Calling</span>
+GREET(<span class="st">"Bob"</span>)
+<span class="kw">output</span> SQUARE(5)   <span class="cm">// outputs 25</span></div>
+    </div>
+
+    <div class="ib-box">
+      <div class="ib-box-label">IB Exam Tip</div>
+      <p>In Paper 1 and Paper 2, you must write answers using IB pseudocode, not Python/Java. The examiner expects exact keywords: <code>output</code>, <code>input</code>, <code>loop … end loop</code>, <code>if … then … end if</code>. Using Python syntax will not be awarded full marks.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">4.3 Searching &amp; Sorting Algorithms</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Algorithm</th><th>Best Case</th><th>Worst Case</th><th>Type</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>Search</td><td>Works on unsorted data; simple</td></tr>
+          <tr><td>Binary Search</td><td>O(1)</td><td>O(log n)</td><td>Search</td><td>Requires sorted data; divide &amp; conquer</td></tr>
+          <tr><td>Bubble Sort</td><td>O(n)</td><td>O(n²)</td><td>Sort</td><td>Simple; very slow on large data</td></tr>
+          <tr><td>Selection Sort</td><td>O(n²)</td><td>O(n²)</td><td>Sort</td><td>Finds minimum; good for small n</td></tr>
+          <tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>Sort</td><td>Efficient on nearly-sorted data</td></tr>
+          <tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>Sort</td><td>Divide &amp; conquer; stable; HL focus</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- =================== IB TOPIC 5 =================== -->
+<div class="section" id="section-ib-t5">
+  <div class="section-header">
+    <div class="section-num">IB TOPIC 5 <span class="chip chip-ib">SL + HL</span></div>
+    <h2 class="section-title">Abstract Data Structures</h2>
+    <p class="section-desc">Arrays, linked lists, stacks, queues, binary trees, and (HL) recursion.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">5.1 Stacks &amp; Queues</h3>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" style="max-width:680px;width:100%">
+        <defs>
+          <marker id="ds-arr" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 7 3, 0 6" fill="#c0392b"/>
+          </marker>
+          <marker id="ds-arr-g" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 7 3, 0 6" fill="#27ae60"/>
+          </marker>
+        </defs>
+        <!-- STACK -->
+        <text x="120" y="18" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#5dade2">STACK (LIFO)</text>
+        <rect x="80" y="170" width="80" height="26" rx="3" fill="rgba(93,173,226,0.15)" stroke="#5dade2" stroke-width="1"/>
+        <text x="120" y="188" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9ba3b8">42</text>
+        <rect x="80" y="143" width="80" height="26" rx="3" fill="rgba(93,173,226,0.2)" stroke="#5dade2" stroke-width="1"/>
+        <text x="120" y="161" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9ba3b8">17</text>
+        <rect x="80" y="116" width="80" height="26" rx="3" fill="rgba(93,173,226,0.25)" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="120" y="134" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#e8eaf0">99 ← TOP</text>
+        <text x="55" y="125" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9" fill="#c0392b">PUSH →</text>
+        <line x1="58" y1="122" x2="78" y2="122" stroke="#c0392b" stroke-width="1.5" marker-end="url(#ds-arr)"/>
+        <text x="185" y="125" font-family="JetBrains Mono,monospace" font-size="9" fill="#27ae60">← POP</text>
+        <line x1="183" y1="122" x2="163" y2="122" stroke="#27ae60" stroke-width="1.5" marker-end="url(#ds-arr-g)"/>
+        <text x="120" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Last In, First Out</text>
+        <text x="120" y="200" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a6275">Uses: undo/redo, call stack, expression eval</text>
+
+        <!-- QUEUE -->
+        <text x="470" y="18" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#f0c040">QUEUE (FIFO)</text>
+        <rect x="330" y="90" width="60" height="36" rx="3" fill="rgba(212,160,23,0.2)" stroke="#d4a017" stroke-width="1.5"/>
+        <text x="360" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#e8eaf0">A ← FRONT</text>
+        <rect x="395" y="90" width="60" height="36" rx="3" fill="rgba(212,160,23,0.15)" stroke="#d4a017" stroke-width="1"/>
+        <text x="425" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9ba3b8">B</text>
+        <rect x="460" y="90" width="60" height="36" rx="3" fill="rgba(212,160,23,0.1)" stroke="#d4a017" stroke-width="1"/>
+        <text x="490" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9ba3b8">C</text>
+        <rect x="525" y="90" width="60" height="36" rx="3" fill="rgba(212,160,23,0.05)" stroke="#d4a017" stroke-width="1"/>
+        <text x="555" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9ba3b8">D ← REAR</text>
+        <text x="315" y="113" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9" fill="#27ae60">DEQUEUE ↑</text>
+        <line x1="329" y1="108" x2="315" y2="108" stroke="#27ae60" stroke-width="1.5" marker-end="url(#ds-arr-g)"/>
+        <text x="600" y="105" font-family="JetBrains Mono,monospace" font-size="9" fill="#c0392b">↓ ENQUEUE</text>
+        <line x1="590" y1="108" x2="590" y2="92" stroke="#c0392b" stroke-width="1.5" marker-end="url(#ds-arr)"/>
+        <text x="470" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">First In, First Out</text>
+        <text x="470" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a6275">Uses: print queue, CPU scheduling, BFS</text>
+      </svg>
+      <div class="diagram-caption">Stack (LIFO) and Queue (FIFO) — operations and use cases</div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">5.2 Linked Lists</h3>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg" style="max-width:640px;width:100%">
+        <defs>
+          <marker id="ll-arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#00c8d4"/>
+          </marker>
+        </defs>
+        <!-- HEAD pointer -->
+        <text x="20" y="68" font-family="JetBrains Mono,monospace" font-size="10" fill="#5dade2">HEAD</text>
+        <line x1="50" y1="63" x2="80" y2="63" stroke="#5dade2" stroke-width="1.5" marker-end="url(#ll-arr)"/>
+
+        <!-- Node 1 -->
+        <rect x="82" y="42" width="50" height="40" rx="4" fill="#1a1f2c" stroke="#00c8d4" stroke-width="1.5"/>
+        <rect x="132" y="42" width="40" height="40" rx="4" fill="#13161e" stroke="#00c8d4" stroke-width="1"/>
+        <text x="107" y="65" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e8eaf0">12</text>
+        <line x1="132" y1="62" x2="172" y2="62" stroke="#00c8d4" stroke-width="1.5" marker-end="url(#ll-arr)"/>
+
+        <!-- Node 2 -->
+        <rect x="175" y="42" width="50" height="40" rx="4" fill="#1a1f2c" stroke="#00c8d4" stroke-width="1.5"/>
+        <rect x="225" y="42" width="40" height="40" rx="4" fill="#13161e" stroke="#00c8d4" stroke-width="1"/>
+        <text x="200" y="65" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e8eaf0">45</text>
+        <line x1="225" y1="62" x2="265" y2="62" stroke="#00c8d4" stroke-width="1.5" marker-end="url(#ll-arr)"/>
+
+        <!-- Node 3 -->
+        <rect x="268" y="42" width="50" height="40" rx="4" fill="#1a1f2c" stroke="#00c8d4" stroke-width="1.5"/>
+        <rect x="318" y="42" width="40" height="40" rx="4" fill="#13161e" stroke="#00c8d4" stroke-width="1"/>
+        <text x="293" y="65" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e8eaf0">78</text>
+        <line x1="318" y1="62" x2="358" y2="62" stroke="#00c8d4" stroke-width="1.5" marker-end="url(#ll-arr)"/>
+
+        <!-- Node 4 -->
+        <rect x="361" y="42" width="50" height="40" rx="4" fill="#1a1f2c" stroke="#00c8d4" stroke-width="1.5"/>
+        <rect x="411" y="42" width="40" height="40" rx="4" fill="#13161e" stroke="#00c8d4" stroke-width="1"/>
+        <text x="386" y="65" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#e8eaf0">91</text>
+        <text x="431" y="65" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#5a6275">∅</text>
+
+        <!-- Labels -->
+        <text x="107" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a6275">data</text>
+        <text x="152" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a6275">next ptr</text>
+        <text x="431" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a6275">null</text>
+
+        <text x="350" y="22" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Singly Linked List: each node holds data + pointer to next node</text>
+      </svg>
+      <div class="diagram-caption">Singly Linked List — dynamic structure, O(1) insert/delete at known position</div>
+    </div>
+
+    <div class="goldbox">
+      <div class="goldbox-label">Linked List vs Array</div>
+      <p>Arrays offer O(1) random access by index. Linked lists offer O(1) insert/delete at any position once the node is found, but O(n) access. Arrays have fixed size; linked lists grow dynamically. Choose arrays when fast indexing matters; linked lists when frequent insertion/deletion is needed.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">5.3 Binary Trees</h3>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;width:100%">
+        <defs>
+          <marker id="tree-arr" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto">
+            <polygon points="0 0, 6 2.5, 0 5" fill="#5a6275"/>
+          </marker>
+        </defs>
+        <!-- Nodes -->
+        <circle cx="250" cy="40" r="22" fill="#1a1f2c" stroke="#c0392b" stroke-width="2"/>
+        <text x="250" y="45" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#e74c3c">50</text>
+        <text x="250" y="18" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">ROOT</text>
+
+        <circle cx="140" cy="100" r="22" fill="#1a1f2c" stroke="#d4a017" stroke-width="1.5"/>
+        <text x="140" y="105" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#f0c040">25</text>
+
+        <circle cx="360" cy="100" r="22" fill="#1a1f2c" stroke="#d4a017" stroke-width="1.5"/>
+        <text x="360" y="105" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#f0c040">75</text>
+
+        <circle cx="80" cy="165" r="22" fill="#1a1f2c" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="80" y="170" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#5dade2">12</text>
+
+        <circle cx="200" cy="165" r="22" fill="#1a1f2c" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="200" y="170" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#5dade2">37</text>
+
+        <circle cx="300" cy="165" r="22" fill="#1a1f2c" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="300" y="170" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#5dade2">62</text>
+
+        <circle cx="420" cy="165" r="22" fill="#1a1f2c" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="420" y="170" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#5dade2">90</text>
+
+        <!-- Edges -->
+        <line x1="231" y1="56" x2="159" y2="84" stroke="#5a6275" stroke-width="1.5"/>
+        <line x1="269" y1="56" x2="341" y2="84" stroke="#5a6275" stroke-width="1.5"/>
+        <line x1="121" y1="116" x2="99" y2="144" stroke="#5a6275" stroke-width="1.5"/>
+        <line x1="159" y1="116" x2="181" y2="144" stroke="#5a6275" stroke-width="1.5"/>
+        <line x1="341" y1="116" x2="319" y2="144" stroke="#5a6275" stroke-width="1.5"/>
+        <line x1="379" y1="116" x2="401" y2="144" stroke="#5a6275" stroke-width="1.5"/>
+
+        <!-- Labels -->
+        <text x="100" y="135" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a6275">left child</text>
+        <text x="155" y="135" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a6275">right child</text>
+        <text x="250" y="210" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">BST property: left &lt; parent &lt; right</text>
+      </svg>
+      <div class="diagram-caption">Binary Search Tree — values less than parent go left; greater go right</div>
+    </div>
+
+    <div class="deflist">
+      <div class="def-item"><div class="def-term">Pre-order traversal</div><div class="def-desc">Root → Left → Right. Used to copy a tree.</div></div>
+      <div class="def-item"><div class="def-term">In-order traversal</div><div class="def-desc">Left → Root → Right. Visits BST nodes in ascending sorted order.</div></div>
+      <div class="def-item"><div class="def-term">Post-order traversal</div><div class="def-desc">Left → Right → Root. Used to delete a tree or evaluate expression trees.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== IB TOPIC 6 =================== -->
+<div class="section" id="section-ib-t6">
+  <div class="section-header">
+    <div class="section-num">IB TOPIC 6 <span class="chip chip-ib">SL + HL</span></div>
+    <h2 class="section-title">Resource Management</h2>
+    <p class="section-desc">System resources, the role of the operating system, scheduling, memory management, and I/O.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">6.1 Operating System Functions</h3>
+    <p class="prose">The <strong>Operating System (OS)</strong> is the software layer between the hardware and application programs. It manages and allocates resources so that multiple programs can run safely and efficiently.</p>
+    <div class="cards">
+      <div class="card"><div class="card-icon">⏱️</div><div class="card-title">Process Management</div><div class="card-body">Creates, schedules, and terminates processes. Maintains process states: new, ready, running, waiting, terminated.</div></div>
+      <div class="card"><div class="card-icon">🧠</div><div class="card-title">Memory Management</div><div class="card-body">Allocates and deallocates RAM. Manages virtual memory and paging. Prevents processes from accessing each other's memory (protection).</div></div>
+      <div class="card"><div class="card-icon">💾</div><div class="card-title">File System Management</div><div class="card-body">Organises files into directories. Controls access permissions (read/write/execute). Provides a consistent interface to storage devices.</div></div>
+      <div class="card"><div class="card-icon">🔌</div><div class="card-title">I/O Management</div><div class="card-body">Provides device drivers as abstraction layer. Manages interrupts from I/O devices. Buffers and spools data to improve performance.</div></div>
+      <div class="card"><div class="card-icon">🔐</div><div class="card-title">Security &amp; Access</div><div class="card-body">Authenticates users. Enforces access control lists (ACLs). Provides audit logs and protects against unauthorised access.</div></div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">6.2 CPU Scheduling</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Algorithm</th><th>How It Works</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+        <tbody>
+          <tr><td>Round Robin</td><td>Each process given equal time slice (quantum) in turn</td><td>Fair; good for interactive systems</td><td>High overhead if quantum too short</td></tr>
+          <tr><td>First Come First Served (FCFS)</td><td>Processes run in order of arrival</td><td>Simple; no starvation</td><td>Long jobs block short ones (convoy effect)</td></tr>
+          <tr><td>Shortest Job First (SJF)</td><td>Shortest expected runtime runs next</td><td>Minimises average waiting time</td><td>Starvation of long jobs; needs burst time estimate</td></tr>
+          <tr><td>Priority Scheduling</td><td>Higher priority processes run first</td><td>Important processes get CPU quickly</td><td>Low-priority processes may starve</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="keybox">
+      <div class="keybox-label">Interrupt Handling</div>
+      <p>An <strong>interrupt</strong> is a signal to the CPU that an event needs immediate attention. The CPU saves its current state (to the stack), runs the <strong>Interrupt Service Routine (ISR)</strong>, then restores state and resumes. Examples: I/O completion, timer, hardware error, software exception.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">6.3 Virtual Memory &amp; Paging</h3>
+    <p class="prose"><strong>Virtual memory</strong> allows the OS to use secondary storage (disk) as an extension of RAM, enabling programs larger than physical RAM to run. <strong>Paging</strong> divides memory into fixed-size blocks (pages); <strong>segmentation</strong> divides into variable-size logical units.</p>
+    <div class="goldbox">
+      <div class="goldbox-label">Thrashing</div>
+      <p>Thrashing occurs when the system spends more time swapping pages in and out of memory (page faults) than actually executing programs. Solutions: increase RAM, reduce number of concurrent processes, improve locality of reference in programs.</p>
+    </div>
+  </div>
+</div>
+
+<!-- =================== IB TOPIC 7 =================== -->
+<div class="section" id="section-ib-t7">
+  <div class="section-header">
+    <div class="section-num">IB TOPIC 7 <span class="chip chip-ib">SL + HL</span></div>
+    <h2 class="section-title">Control, Systems &amp; Society</h2>
+    <p class="section-desc">Embedded systems, sensors, control theory, autonomous agents, and social/ethical implications.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">7.1 Control Systems</h3>
+    <p class="prose">A <strong>control system</strong> uses sensors to read real-world data, processes it, and uses actuators to cause a physical response — often in a feedback loop.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg" style="max-width:680px;width:100%">
+        <defs>
+          <marker id="ctrl-arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#00c8d4"/>
+          </marker>
+        </defs>
+        <!-- Blocks -->
+        <rect x="20" y="55" width="100" height="40" rx="5" fill="#1a1f2c" stroke="#27ae60" stroke-width="1.5"/>
+        <text x="70" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#2ecc71">Environment</text>
+        <text x="70" y="87" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">(Real World)</text>
+
+        <rect x="165" y="55" width="100" height="40" rx="5" fill="#1a1f2c" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="215" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5dade2">Sensor(s)</text>
+        <text x="215" y="87" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Measure stimulus</text>
+
+        <rect x="310" y="55" width="120" height="40" rx="5" fill="#1a1f2c" stroke="#c0392b" stroke-width="1.5"/>
+        <text x="370" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#e74c3c">Processor</text>
+        <text x="370" y="87" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Compare &amp; decide</text>
+
+        <rect x="480" y="55" width="100" height="40" rx="5" fill="#1a1f2c" stroke="#d4a017" stroke-width="1.5"/>
+        <text x="530" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#f0c040">Actuator(s)</text>
+        <text x="530" y="87" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Physical action</text>
+
+        <!-- Arrows -->
+        <line x1="120" y1="75" x2="163" y2="75" stroke="#00c8d4" stroke-width="1.5" marker-end="url(#ctrl-arr)"/>
+        <line x1="265" y1="75" x2="308" y2="75" stroke="#00c8d4" stroke-width="1.5" marker-end="url(#ctrl-arr)"/>
+        <line x1="430" y1="75" x2="478" y2="75" stroke="#00c8d4" stroke-width="1.5" marker-end="url(#ctrl-arr)"/>
+        <line x1="580" y1="75" x2="610" y2="75" stroke="#00c8d4" stroke-width="1.5"/>
+        <line x1="610" y1="75" x2="610" y2="120" stroke="#00c8d4" stroke-width="1.5"/>
+        <line x1="610" y1="120" x2="70" y2="120" stroke="#00c8d4" stroke-width="1.5"/>
+        <line x1="70" y1="120" x2="70" y2="97" stroke="#00c8d4" stroke-width="1.5" marker-end="url(#ctrl-arr)"/>
+        <text x="340" y="135" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(0,200,212,0.5)">Feedback Loop</text>
+      </svg>
+      <div class="diagram-caption">Closed-loop control system with feedback</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sensor Type</th><th>Measures</th><th>Example Use</th></tr></thead>
+        <tbody>
+          <tr><td>Temperature</td><td>Heat (°C/°F/K)</td><td>Thermostat, weather station</td></tr>
+          <tr><td>Light (LDR)</td><td>Light intensity</td><td>Automatic street lights</td></tr>
+          <tr><td>Pressure</td><td>Force per area</td><td>Tyre pressure monitor, weather</td></tr>
+          <tr><td>Proximity/IR</td><td>Object distance</td><td>Burglar alarm, robot obstacle avoidance</td></tr>
+          <tr><td>Sound (microphone)</td><td>Sound pressure</td><td>Voice-activated devices</td></tr>
+          <tr><td>Humidity</td><td>Moisture in air</td><td>Greenhouse climate control</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">7.2 Autonomous Agents &amp; Robotics</h3>
+    <p class="prose">An <strong>autonomous agent</strong> perceives its environment via sensors, processes information, and acts using actuators — without continuous human control.</p>
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">Artificial Intelligence in Control <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">Machine learning algorithms allow robots to improve behaviour over time. Examples include: self-driving cars (computer vision + deep learning), industrial robotic arms (path planning), drone delivery (GPS + obstacle avoidance), medical surgical robots (precision control).</div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">Social &amp; Ethical Implications <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">
+          <ul class="notes">
+            <li><strong>Job displacement:</strong> Automation replaces routine jobs; upskilling is required.</li>
+            <li><strong>Surveillance:</strong> Widespread sensors/cameras raise privacy concerns.</li>
+            <li><strong>Reliability and safety:</strong> Failures in critical control systems can be catastrophic.</li>
+            <li><strong>Accountability:</strong> Who is responsible when an autonomous system causes harm?</li>
+            <li><strong>Digital divide:</strong> Nations and communities vary in access to and benefit from technology.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== IB HL EXTENSION =================== -->
+<div class="section" id="section-ib-hl">
+  <div class="section-header">
+    <div class="section-num">IB HL EXTENSION <span class="chip chip-hl">HL ONLY</span></div>
+    <h2 class="section-title">HL Extension Topics</h2>
+    <p class="section-desc">Object-oriented programming in depth, recursion, advanced data structures, and algorithm analysis.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">HL.1 Object-Oriented Programming</h3>
+    <p class="prose">HL Paper 3 is devoted to OOP. You must be able to read, trace, and write Java-like pseudocode (or the IB OOP notation) for class hierarchies, polymorphism, and encapsulation.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 660 280" xmlns="http://www.w3.org/2000/svg" style="max-width:660px;width:100%">
+        <!-- Animal (parent) -->
+        <rect x="230" y="10" width="200" height="90" rx="6" fill="#1a1f2c" stroke="#c0392b" stroke-width="2"/>
+        <rect x="230" y="10" width="200" height="28" rx="6" fill="rgba(192,57,43,0.25)"/>
+        <text x="330" y="29" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#e74c3c">Animal</text>
+        <text x="240" y="55" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">- name: String</text>
+        <text x="240" y="68" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">- age: Integer</text>
+        <text x="240" y="85" font-family="JetBrains Mono,monospace" font-size="9" fill="#5dade2">+ makeSound() : void</text>
+        <text x="240" y="97" font-family="JetBrains Mono,monospace" font-size="9" fill="#5dade2">+ getName() : String</text>
+
+        <!-- Inheritance arrow -->
+        <line x1="130" y1="145" x2="228" y2="70" stroke="#5a6275" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <line x1="510" y1="145" x2="432" y2="70" stroke="#5a6275" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="190" y="110" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">extends</text>
+        <text x="440" y="110" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">extends</text>
+
+        <!-- Dog (child 1) -->
+        <rect x="20" y="150" width="200" height="100" rx="6" fill="#1a1f2c" stroke="#d4a017" stroke-width="1.5"/>
+        <rect x="20" y="150" width="200" height="28" rx="6" fill="rgba(212,160,23,0.2)"/>
+        <text x="120" y="169" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#f0c040">Dog</text>
+        <text x="30" y="196" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">- breed: String</text>
+        <text x="30" y="212" font-family="JetBrains Mono,monospace" font-size="9" fill="#5dade2">+ makeSound() : void</text>
+        <text x="30" y="225" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a6275">  // overrides Animal</text>
+        <text x="30" y="240" font-family="JetBrains Mono,monospace" font-size="9" fill="#5dade2">+ fetch() : void</text>
+
+        <!-- Cat (child 2) -->
+        <rect x="440" y="150" width="200" height="100" rx="6" fill="#1a1f2c" stroke="#d4a017" stroke-width="1.5"/>
+        <rect x="440" y="150" width="200" height="28" rx="6" fill="rgba(212,160,23,0.2)"/>
+        <text x="540" y="169" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#f0c040">Cat</text>
+        <text x="450" y="196" font-family="JetBrains Mono,monospace" font-size="9" fill="#9ba3b8">- isIndoor: Boolean</text>
+        <text x="450" y="212" font-family="JetBrains Mono,monospace" font-size="9" fill="#5dade2">+ makeSound() : void</text>
+        <text x="450" y="225" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a6275">  // overrides Animal</text>
+        <text x="450" y="240" font-family="JetBrains Mono,monospace" font-size="9" fill="#5dade2">+ purr() : void</text>
+
+        <!-- Polymorphism label -->
+        <text x="330" y="195" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#8e44ad">Polymorphism</text>
+        <text x="330" y="212" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">makeSound() behaves differently</text>
+        <text x="330" y="227" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">depending on actual object type</text>
+
+        <text x="330" y="268" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6275">Encapsulation: private fields, public getters/setters · Inheritance: child re-uses parent code</text>
+      </svg>
+      <div class="diagram-caption">OOP Class Hierarchy — Inheritance, Encapsulation, Polymorphism</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>OOP Pillar</th><th>Definition</th><th>IB Exam Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Encapsulation</strong></td><td>Bundling data (attributes) and methods; hiding internal state via access modifiers</td><td>Private balance in BankAccount; accessed via getBalance()</td></tr>
+          <tr><td><strong>Inheritance</strong></td><td>Child class inherits attributes and methods from a parent class</td><td>Dog extends Animal; inherits getName()</td></tr>
+          <tr><td><strong>Polymorphism</strong></td><td>Same method name behaves differently depending on the object's actual type</td><td>makeSound() → "Woof" for Dog, "Meow" for Cat</td></tr>
+          <tr><td><strong>Abstraction</strong></td><td>Hiding implementation details; exposing only essential features via interfaces/abstract classes</td><td>Abstract method draw() in Shape; implemented differently in Circle, Rectangle</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">HL.2 Recursion</h3>
+    <p class="prose">A <strong>recursive</strong> function calls itself with a simpler version of the problem until reaching a <strong>base case</strong>. Every recursive solution must have: (1) a base case that stops recursion, and (2) a recursive step that moves toward the base case.</p>
+
+    <div class="two-col">
+      <div>
+        <div class="code"><span class="cm">// Factorial — n! = n × (n-1)!</span>
+<span class="kw">function</span> FACTORIAL(N)
+    <span class="kw">if</span> N ≤ 1 <span class="kw">then</span>
+        <span class="kw">return</span> 1        <span class="cm">// base case</span>
+    <span class="kw">else</span>
+        <span class="kw">return</span> N * FACTORIAL(N - 1)
+    <span class="kw">end if</span>
+<span class="kw">end function</span></div>
+      </div>
+      <div>
+        <div class="code"><span class="cm">// Fibonacci: F(n) = F(n-1) + F(n-2)</span>
+<span class="kw">function</span> FIB(N)
+    <span class="kw">if</span> N ≤ 1 <span class="kw">then</span>
+        <span class="kw">return</span> N       <span class="cm">// base cases: F(0)=0, F(1)=1</span>
+    <span class="kw">else</span>
+        <span class="kw">return</span> FIB(N-1) + FIB(N-2)
+    <span class="kw">end if</span>
+<span class="kw">end function</span></div>
+      </div>
+    </div>
+
+    <div class="keybox">
+      <div class="keybox-label">Recursion vs Iteration</div>
+      <p>Recursion is elegant and natural for tree/graph traversal and divide-and-conquer algorithms. However, it uses stack memory (each call frame is pushed). Deep recursion can cause <strong>stack overflow</strong>. Iteration is generally more memory-efficient. Tail-recursive functions can be optimised by compilers to avoid extra stack frames.</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">HL.3 Algorithm Complexity</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Big-O</th><th>Name</th><th>Example Algorithm</th><th>Growth (n=1000)</th></tr></thead>
+        <tbody>
+          <tr><td><code>O(1)</code></td><td>Constant</td><td>Array access by index</td><td>1 operation</td></tr>
+          <tr><td><code>O(log n)</code></td><td>Logarithmic</td><td>Binary search</td><td>~10 operations</td></tr>
+          <tr><td><code>O(n)</code></td><td>Linear</td><td>Linear search</td><td>1,000 operations</td></tr>
+          <tr><td><code>O(n log n)</code></td><td>Linearithmic</td><td>Merge sort, heap sort</td><td>~10,000 operations</td></tr>
+          <tr><td><code>O(n²)</code></td><td>Quadratic</td><td>Bubble sort, selection sort</td><td>1,000,000 operations</td></tr>
+          <tr><td><code>O(2ⁿ)</code></td><td>Exponential</td><td>Recursive Fibonacci (naive)</td><td>10^301 operations</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ib-box">
+      <div class="ib-box-label">HL Exam Tip</div>
+      <p>For Paper 3, you will be given a pre-seen scenario and must trace, construct, and evaluate OOP code. Practice tracing code step-by-step and identifying what each method does. Know how to draw UML class diagrams and explain inheritance hierarchies clearly.</p>
+    </div>
+  </div>
+</div>
+
+<!-- =================== IB IA =================== -->
+<div class="section" id="section-ib-ia">
+  <div class="section-header">
+    <div class="section-num">INTERNAL ASSESSMENT <span class="chip chip-ib">IB DP</span></div>
+    <h2 class="section-title">IB Computer Science IA</h2>
+    <p class="section-desc">The Internal Assessment is a software product you design, develop, and document. Worth 30% (SL) or 20% (HL) of your final grade.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">IA Criteria Overview</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Criterion</th><th>Title</th><th>Max Marks</th><th>What to Include</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>Planning</td><td>6</td><td>Client consultation, problem definition, proposed solution rationale, success criteria</td></tr>
+          <tr><td><strong>B</strong></td><td>Solution Overview</td><td>12</td><td>Design diagrams (flowcharts, UML, UI mockups), record of tasks</td></tr>
+          <tr><td><strong>C</strong></td><td>Development</td><td>12</td><td>Annotated code extracts showing key techniques, evidence of development</td></tr>
+          <tr><td><strong>D</strong></td><td>Functionality &amp; Extensibility</td><td>4</td><td>Video (~4 min) demonstrating the working product</td></tr>
+          <tr><td><strong>E</strong></td><td>Evaluation</td><td>6</td><td>Testing evidence, client feedback, reflection on success criteria, future improvements</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ib-box">
+      <div class="ib-box-label">The Product</div>
+      <p>Your IA must be a working software product built for a real client. It must demonstrate complex techniques including: user-defined OOP, complex data structures (linked list, binary tree, hash table), or complex algorithms. A simple CRUD database app alone is insufficient — you need to demonstrate computational thinking.</p>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">Criterion A — Planning Tips <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">
+          <ul class="notes">
+            <li>Document multiple client meetings with dates and evidence (photos, emails).</li>
+            <li>Write a clear problem statement from the client's perspective, not yours.</li>
+            <li>Justify why a computational solution is needed (why not a spreadsheet?).</li>
+            <li>Define 5–8 measurable success criteria (e.g. "User can search records by name in under 2 seconds").</li>
+            <li>Research existing solutions and explain their limitations.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">Criterion C — Development Tips <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">
+          <ul class="notes">
+            <li>Select 5–6 code extracts that show your most complex techniques.</li>
+            <li>Annotate each extract — explain <em>why</em> you made design decisions, not just what the code does.</li>
+            <li>Show at least one complex technique (OOP inheritance, recursive algorithm, custom data structure).</li>
+            <li>Explain how you handled errors and edge cases.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">Criterion E — Evaluation Tips <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">
+          <ul class="notes">
+            <li>Go through each success criterion: state whether it was met, provide evidence (screenshot), and explain how you tested it.</li>
+            <li>Include direct client feedback — written or quoted from a meeting.</li>
+            <li>Be honest about limitations and suggest specific future improvements (not vague "it could be improved").</li>
+            <li>Discuss any technical limitations of your approach.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3 class="topic-title">Strong IA Product Ideas</h3>
+    <div class="cards">
+      <div class="card"><div class="card-icon">🏫</div><div class="card-title">Library Management System</div><div class="card-body">Binary search tree for book catalogue, linked list for borrow history, OOP for book/member classes.</div></div>
+      <div class="card"><div class="card-icon">🏥</div><div class="card-title">Clinic Appointment Scheduler</div><div class="card-body">Priority queue for urgent appointments, sorting algorithms, date/time logic, patient OOP hierarchy.</div></div>
+      <div class="card"><div class="card-icon">🧾</div><div class="card-title">Inventory Tracker</div><div class="card-body">Hash table for fast product lookup, recursive search, stock alerts, GUI with file persistence.</div></div>
+      <div class="card"><div class="card-icon">🎓</div><div class="card-title">Student Gradebook</div><div class="card-body">Statistical algorithms (mean, standard deviation), grade sorting, OOP for course/student, CSV import.</div></div>
+    </div>
+    <div class="goldbox">
+      <div class="goldbox-label">Recommended Languages</div>
+      <p>Java, Python, or C# are most popular and well-supported for IB IA. Java suits OOP demonstrations most naturally; Python is quickest to develop. Whatever language you choose, ensure you can demonstrate complex techniques and that your client can use the product.</p>
+    </div>
+  </div>
+</div>
+
+<!-- =================== IB QUIZ =================== -->
+<div class="section" id="section-ib-quiz">
+  <div class="section-header">
+    <div class="section-num">IB REVISION <span class="chip chip-ib">IB DP</span></div>
+    <h2 class="section-title">IB Computer Science Quiz</h2>
+    <p class="section-desc">Test your IB DP Computer Science knowledge across all topics.</p>
+  </div>
+  <div id="ib-quiz-container"></div>
+  <div style="margin-top:20px;display:flex;gap:12px;align-items:center">
+    <button onclick="nextIBQuiz()" style="padding:10px 24px;background:#5dade2;color:#0d0f14;border:none;border-radius:4px;font-family:var(--mono);font-size:13px;cursor:pointer;font-weight:600;transition:background 0.2s" onmouseover="this.style.background='#85c1e9'" onmouseout="this.style.background='#5dade2'">Next Question →</button>
+    <span id="ib-quiz-score" style="font-family:var(--mono);font-size:13px;color:var(--text3)"></span>
+  </div>
+</div>
+
 </main>
 </div>
 
@@ -2403,6 +3657,60 @@ function nextQuiz() {
 }
 
 renderQuiz(0);
+
+// ===== IB QUIZ =====
+const ibQuizPool = [
+  { q: "Which changeover method involves running the old and new system simultaneously for a period?", opts: ["Direct changeover", "Parallel running", "Pilot running", "Phased conversion"], ans: 1, exp: "Parallel running keeps both systems active together, providing a safety net but at higher cost." },
+  { q: "In the Von Neumann architecture, which register holds the address of the next instruction to be fetched?", opts: ["MAR", "MDR", "CIR", "PC"], ans: 3, exp: "The Program Counter (PC) holds the memory address of the next instruction. It increments automatically after each fetch." },
+  { q: "Which IB pseudocode loop is equivalent to a 'do-while' (executes at least once)?", opts: ["loop while … end loop", "loop N times … end loop", "loop … until", "for … next"], ans: 2, exp: "'loop … until' checks the condition AFTER executing the body, guaranteeing at least one execution — equivalent to do-while." },
+  { q: "What does De Morgan's first law state?", opts: ["NOT(A AND B) = (NOT A) AND (NOT B)", "NOT(A AND B) = (NOT A) OR (NOT B)", "NOT(A OR B) = (NOT A) AND (NOT B)", "NOT(A OR B) = (NOT A) OR (NOT B)"], ans: 1, exp: "De Morgan's first law: NOT(A AND B) = NOT A OR NOT B. The second law: NOT(A OR B) = NOT A AND NOT B." },
+  { q: "In a Binary Search Tree, where is a new value smaller than the root inserted?", opts: ["Right subtree", "Left subtree", "At the root", "Random position"], ans: 1, exp: "BST property: values less than the current node go to the left child; values greater go to the right." },
+  { q: "Which CPU scheduling algorithm could cause starvation of long processes?", opts: ["Round Robin", "First Come First Served", "Shortest Job First", "FIFO"], ans: 2, exp: "SJF always picks the shortest job next; very long jobs may never get CPU time if shorter jobs keep arriving — this is starvation." },
+  { q: "What is the Big-O complexity of merge sort in the worst case?", opts: ["O(n²)", "O(n)", "O(log n)", "O(n log n)"], ans: 3, exp: "Merge sort always divides the list in half and merges, giving O(n log n) in best, average, and worst cases." },
+  { q: "In OOP, the ability of a method to behave differently based on the object type is called:", opts: ["Encapsulation", "Inheritance", "Polymorphism", "Abstraction"], ans: 2, exp: "Polymorphism allows the same method name (e.g. makeSound()) to produce different behaviour depending on the actual object type." },
+  { q: "Which protocol is responsible for translating domain names to IP addresses?", opts: ["HTTP", "FTP", "DNS", "SMTP"], ans: 2, exp: "DNS (Domain Name System) translates human-readable domain names like www.example.com into IP addresses." },
+  { q: "A stack uses which access principle?", opts: ["FIFO — First In First Out", "LIFO — Last In First Out", "Random access", "Priority access"], ans: 1, exp: "A stack is LIFO: the last item pushed is the first to be popped. Like a stack of plates." },
+  { q: "Which IB IA criterion requires a video demonstration of the product?", opts: ["Criterion A", "Criterion C", "Criterion D", "Criterion E"], ans: 2, exp: "Criterion D (Functionality & Extensibility) requires a video (~4 minutes) demonstrating the working product to the client." },
+  { q: "Thrashing in an operating system refers to:", opts: ["CPU overheating from heavy load", "Excessive page swapping causing very little actual work", "A hard disk failing due to fragmentation", "Programs crashing due to stack overflow"], ans: 1, exp: "Thrashing occurs when the OS spends more time swapping memory pages in/out than executing instructions, severely degrading performance." },
+  { q: "In-order traversal of a binary search tree visits nodes in which order?", opts: ["Root, Left, Right", "Left, Right, Root", "Left, Root, Right", "Right, Root, Left"], ans: 2, exp: "In-order (Left → Root → Right) visits a BST's nodes in ascending sorted order." },
+  { q: "Which layer of the TCP/IP model does the IP protocol belong to?", opts: ["Application", "Transport", "Internet", "Link"], ans: 2, exp: "IP (Internet Protocol) is the Internet layer, responsible for addressing and routing packets between networks." },
+  { q: "What is the purpose of an Interrupt Service Routine (ISR)?", opts: ["To load the OS kernel at startup", "To handle an interrupt signal and perform the required action", "To schedule CPU time for processes", "To deallocate memory after a program ends"], ans: 1, exp: "When an interrupt fires, the CPU saves its state and runs the ISR — the code that handles that specific interrupt (e.g. I/O completion)." }
+];
+
+let ibQIdx = 0, ibScore = 0, ibAnswered = 0;
+
+function renderIBQuiz(idx) {
+  const q = ibQuizPool[idx % ibQuizPool.length];
+  let html = `<div class="quiz-card">
+    <div style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:8px">IB Question ${idx + 1} of ${ibQuizPool.length}</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${(idx / ibQuizPool.length * 100)}%;background:#5dade2"></div></div>
+    <br>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-opts">`;
+  q.opts.forEach((o, i) => {
+    html += `<button class="quiz-opt" onclick="ibQuizAnswer(this, ${i === q.ans})">${['A','B','C','D'][i]}) ${o}</button>`;
+  });
+  html += `</div><div class="quiz-feedback" style="display:none;margin-top:12px;padding:12px;background:var(--bg3);border-radius:4px;font-size:14px;color:var(--text2)">${q.exp}</div></div>`;
+  document.getElementById('ib-quiz-container').innerHTML = html;
+}
+
+function ibQuizAnswer(btn, correct) {
+  const opts = btn.closest('.quiz-card').querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  ibAnswered++;
+  if (correct) { btn.classList.add('correct'); ibScore++; }
+  else { btn.classList.add('wrong'); opts.forEach(o => { if (o.getAttribute('onclick').includes('true')) o.classList.add('correct'); }); }
+  const fb = btn.closest('.quiz-card').querySelector('.quiz-feedback');
+  fb.style.display = 'block';
+  document.getElementById('ib-quiz-score').textContent = `Score: ${ibScore} / ${ibAnswered}`;
+}
+
+function nextIBQuiz() {
+  ibQIdx++;
+  renderIBQuiz(ibQIdx);
+}
+
+renderIBQuiz(0);
 </script>
 </body>
 </html>
